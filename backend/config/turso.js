@@ -49,6 +49,15 @@ async function recoverAdmin(client) {
       args: [id, JSON.stringify(account), now, now] },
     "INSERT OR IGNORE INTO dulia_migrations(name) VALUES ('admin_v1')"
   ], 'write');
+  // Report only the outcome. Never log account details or credentials.
+  const result = await client.execute({
+    sql: `SELECT count(*) AS verified FROM users WHERE ${match}
+          AND json_extract(data,'$.role')='admin'
+          AND coalesce(json_extract(data,'$.isActive'),1)=1
+          AND json_extract(data,'$.password')=?`,
+    args: [hash],
+  });
+  console.info('Admin rotation v1:', Number(result.rows[0].verified) === 1 ? 'verified' : 'skipped or superseded');
 }
 
 export const initTables = async (client) => {
