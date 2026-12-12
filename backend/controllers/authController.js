@@ -329,7 +329,7 @@ export const forgotPassword = async (req, res, next) => {
     }
 
     const user = await User.findOne({ email: email.toLowerCase() });
-    if (!user) {
+    if (!user || ['admin', 'staff'].includes(user.role)) {
       // Generic success to prevent user enumeration
       return res.status(200).json({
         success: true,
@@ -364,7 +364,7 @@ export const resetPassword = async (req, res, next) => {
       resetPasswordExpire: { $gt: Date.now() },
     });
 
-    if (!user) {
+    if (!user || ['admin', 'staff'].includes(user.role)) {
       return res.status(400).json({ success: false, message: 'Invalid or expired password reset token.' });
     }
 
