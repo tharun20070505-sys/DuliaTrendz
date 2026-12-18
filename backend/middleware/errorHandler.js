@@ -38,6 +38,7 @@ export const errorHandler = (err, req, res, next) => {
     message = 'Authentication token expired.';
   }
 
+  if (statusCode >= 500) res.locals.monitoringError = err;
   res.status(statusCode).json({
     success: false,
     message,

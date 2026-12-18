@@ -23,6 +23,7 @@
   "license": "ISC",
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@sentry/node": "^11.27.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.5.1",
     "compression": "^1.8.2",
